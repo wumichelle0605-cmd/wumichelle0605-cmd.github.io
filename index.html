@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="认识 Michelle 的数字分身。拖动 ASCII 头像，挑一个问题，或者用中文和英文聊几句。">
+<meta property="og:title" content="Second Michelle">
+<meta property="og:description" content="Meet Michelle’s digital double. Turn the portrait and ask a question.">
+<title>Second Michelle</title>
+<link rel="preload" href="terminal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="second.svg">
+<script type="module" src="app.js"></script>
+</head>
+<body class="antialiased">
+<main class="app-frame min-h-screen font-mono scanline-overlay">
+<div class="flex w-full flex-col items-center justify-start px-4 pb-4 pt-0 lg:px-8 lg:pt-4"><h1 class="mb-2 flex flex-col items-center no-select-touch lg:mb-3"><img src="second.svg" alt="Second" width="842" height="200" class="h-auto w-[min(calc(100vw-2rem),16.85rem)] select-none pointer-events-none sm:w-[21.05rem] md:w-[25.25rem] lg:w-[29.5rem] min-[1920px]:w-[37.9rem] min-[2880px]:w-[50.5rem] min-[3840px]:w-[58.94rem]" draggable="false" fetchpriority="high" loading="eager"><img src="michelle.svg" alt="Michelle" width="870" height="104" class="-mt-4 h-auto w-[min(calc(100vw-2rem),37.64rem)] max-w-[calc(100vw-2rem)] select-none pointer-events-none sm:-mt-5 sm:w-[41.83rem] md:-mt-6 md:w-[50.19rem] lg:-mt-6 lg:w-[58.56rem] min-[1920px]:-mt-8 min-[1920px]:w-[75.29rem] min-[2880px]:-mt-10 min-[2880px]:w-[100.38rem] min-[3840px]:-mt-12 min-[3840px]:w-[117.1rem]" draggable="false" fetchpriority="high" loading="eager"></h1>
+  <div class="w-full max-w-[max(56rem,47vw)] no-select-touch">
+  <div class="relative w-full max-w-[max(56rem,47vw)] h-[55vh] lg:h-[60vh] mx-auto no-select-touch">
+  <button type="button" id="theme" aria-label="Switch theme"><svg width="20" height="20" aria-hidden="true"><use class="sun" href="icons.svg#sun"/><use class="moon" href="icons.svg#moon"/></svg></button>
+  <div id="portrait" role="img" aria-label="Michelle 的 3D 字符人像，移动光标或按住拖动可以转头">
+      <img id="poster" src="portrait.webp" alt="通用 3D 形象" draggable="false" fetchpriority="high">
+      <canvas id="face" aria-hidden="true"></canvas>
+    </div></div></div>
+  <div id="chat" class="mt-4 w-full max-w-[max(56rem,47vw)]">
+  <div class="relative group/chat flex flex-col border-2 border-[var(--panel-border)] bg-[var(--panel)] p-4 dot-grid-bg "><section id="thread" hidden>
+        <div class="chat-tools"><small id="mode">预写对话</small>
+          <button id="reset" type="button" aria-label="清空本次对话">Reset</button>
+          <button id="expand" type="button" aria-controls="log" aria-expanded="false" aria-label="展开对话">⤢</button>
+        </div>
+        <div id="log" role="log" aria-live="polite" aria-label="聊天记录"></div>
+      </section>
+      <div id="notice" role="status" hidden></div>
+  <div id="suggestions">
+  <div class="hidden sm:block relative pt-2 pb-5 pl-0 pr-2">
+  <div class="flex items-center w-full gap-2">
+  <button type="button" id="refresh" aria-label="Refresh questions" class="group flex-shrink-0 inline-flex h-8 w-8 items-center justify-center -ml-2 pl-0 pr-1 py-1.5 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors duration-200 cursor-pointer select-none" tabindex="0"><svg width="16" height="16" aria-hidden="true"><use href="icons.svg#refresh"/></svg></button>
+  <div class="flex flex-1 flex-nowrap justify-center items-center gap-2 min-w-0">
+  <button data-question="0" type="button" class="relative min-w-0 flex-1 flex items-center px-3 py-1.5 bg-[var(--surface)] border border-[var(--panel-border)] text-[var(--muted)] text-sm font-mono rounded overflow-visible cursor-pointer select-none transition-colors duration-200 hover:bg-[var(--bubble)] hover:text-[var(--foreground)]"><span class="opacity-50 mr-1.5 flex-shrink-0">↳</span><span class="min-w-0 truncate"></span></button>
+  <button data-question="1" type="button" class="relative min-w-0 flex-1 flex items-center px-3 py-1.5 bg-[var(--surface)] border border-[var(--panel-border)] text-[var(--muted)] text-sm font-mono rounded overflow-visible cursor-pointer select-none transition-colors duration-200 hover:bg-[var(--bubble)] hover:text-[var(--foreground)]"><span class="opacity-50 mr-1.5 flex-shrink-0">↳</span><span class="min-w-0 truncate"></span></button>
+  <button data-question="2" type="button" class="relative min-w-0 flex-1 flex items-center px-3 py-1.5 bg-[var(--surface)] border border-[var(--panel-border)] text-[var(--muted)] text-sm font-mono rounded overflow-visible cursor-pointer select-none transition-colors duration-200 hover:bg-[var(--bubble)] hover:text-[var(--foreground)]"><span class="opacity-50 mr-1.5 flex-shrink-0">↳</span><span class="min-w-0 truncate"></span></button></div></div></div>
+  <div class="flex sm:hidden flex-col items-center py-3 px-0">
+  <div class="flex items-center w-full justify-center gap-0">
+  <button class="flex-shrink-0 px-1 text-[var(--muted)] font-mono text-base cursor-pointer select-none opacity-40 active:opacity-100" id="prev" aria-label="Previous question" tabindex="0">‹</button>
+  <div class="relative overflow-hidden flex-1 min-w-0 pb-1">
+  <div>
+  <button data-question="3" type="button" class="w-full min-w-0 flex items-center justify-center px-2 py-2 bg-[var(--surface)] border border-[var(--panel-border)] text-[var(--muted)] text-sm font-mono rounded cursor-pointer select-none transition-colors duration-200 active:bg-[var(--bubble)] active:text-[var(--foreground)] overflow-hidden"><span class="opacity-50 mr-1.5 flex-shrink-0">↳</span><span class="min-w-0 truncate"></span></button></div></div>
+  <button class="flex-shrink-0 px-1 text-[var(--muted)] font-mono text-base cursor-pointer select-none opacity-40 active:opacity-100" id="next" aria-label="Next question" tabindex="0">›</button></div></div></div><form id="compose" class="flex space-x-2 mt-2 items-start"><span class="text-[var(--muted)] font-mono py-1 relative -top-[1px]">⣿</span><textarea class="bg-transparent border-none outline-none text-[var(--foreground)] flex-1 placeholder-[var(--muted)] text-sm lg:text-base resize-none overflow-y-auto min-h-[1.5rem] max-h-[8rem] py-1" id="text" placeholder="Ask about Michelle" rows="1" enterkeyhint="send" maxlength="480" autocomplete="off" aria-label="Ask about Michelle"></textarea>
+  <button class="p-1 border-2 transition-colors duration-200 group self-start border-[var(--panel-border)] bg-[var(--soft)] hover:bg-[var(--bubble)]" id="send" type="submit" aria-label="Start recording">
+         <svg class="mic" width="23" height="23" aria-hidden="true"><use href="icons.svg#mic"/></svg>
+         <span aria-hidden="true" class="arrow">→</span><span aria-hidden="true" class="stop">■</span>
+      </button></form></div></div>
+  <div>
+  <div class="mt-4 flex items-center justify-center">
+  <div class="flex items-center space-x-3"><span class="text-[var(--muted)] text-sm font-medium uppercase tracking-widest">Conversation Mode</span>
+  <button class="relative inline-flex h-6 w-11 items-center border-2 transition-colors focus:outline-none border-[var(--panel-border)] bg-[var(--soft)] " id="talk" role="switch" aria-label="Conversation Mode" aria-checked="false"><span class="inline-block h-4 w-4 transform transition-transform translate-x-1 bg-[var(--foreground)]"></span></button><span id="setting" class="text-sm font-medium uppercase tracking-wider text-[var(--muted)]">OFF</span></div></div></div></div>
+</main>
+<dialog id="consent">
+  <h2>用声音聊一句？</h2>
+  <p>点开始后，浏览器会请求麦克风权限。语音可能交由浏览器厂商的在线服务转写。你可以先看文字，再决定是否发送。</p>
+  <p id="systemInput">想用 iPhone 收音，可以在 Mac 的「声音 → 输入」中选择它。</p>
+  <div id="phoneChoice" hidden>
+    <label><input id="onlyPhone" type="checkbox"> 只用 iPhone 转写</label>
+    <p>勾选后会查找连续互通麦克风。首次授权可能短暂打开默认麦克风读取设备名。找不到手机就停止。</p>
+  </div>
+  <label class="language">这次说
+    <select id="spoken"><option value="zh-CN">普通话</option><option value="en-US">English</option></select>
+  </label>
+  <form method="dialog"><button value="no">继续打字</button><button value="yes">开始说话</button></form>
+</dialog>
+</body></html>
