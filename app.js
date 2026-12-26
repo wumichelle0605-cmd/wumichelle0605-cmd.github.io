@@ -1,6 +1,6 @@
-import {setupChat} from './chat.js?v=digital2';
+import {setupChat} from './chat.js?v=digital3';
 import {drawObject} from './objects.js';
-import {startPrint} from './print.js?v=digital2';
+import {startPrint} from './print.js?v=digital3';
 import {createScene} from './scene.js';
 const $=id=>document.getElementById(id);
 const state={listening:false,smileUntil:0},chat=setupChat(state);
