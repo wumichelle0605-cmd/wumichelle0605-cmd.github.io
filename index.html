@@ -1,71 +1,142 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="认识 Michelle 的数字分身。拖动 ASCII 头像，挑一个问题，或者用中文和英文聊几句。">
-<meta property="og:title" content="Second Michelle">
-<meta property="og:description" content="Meet Michelle’s digital double. Turn the portrait and ask a question.">
-<title>Second Michelle</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Digital Minzhen</title>
+<meta name="description" content="点一点蓝色像素分身，和 Minzhen 聊聊她的交互实验。">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#19289d">
+<link rel="icon" href="lily.webp">
+<link rel="preload" href="lily.webp" as="image" fetchpriority="high">
 <link rel="preload" href="terminal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="second.svg">
-<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=digital1">
+<script type="module" src="app.js?v=digital1"></script>
 </head>
-<body class="antialiased">
-<main class="app-frame min-h-screen font-mono scanline-overlay">
-<div class="flex w-full flex-col items-center justify-start px-4 pb-4 pt-0 lg:px-8 lg:pt-4"><h1 class="mb-2 flex flex-col items-center no-select-touch lg:mb-3"><img src="second.svg" alt="Second" width="842" height="200" class="h-auto w-[min(calc(100vw-2rem),16.85rem)] select-none pointer-events-none sm:w-[21.05rem] md:w-[25.25rem] lg:w-[29.5rem] min-[1920px]:w-[37.9rem] min-[2880px]:w-[50.5rem] min-[3840px]:w-[58.94rem]" draggable="false" fetchpriority="high" loading="eager"><img src="michelle.svg" alt="Michelle" width="870" height="104" class="-mt-4 h-auto w-[min(calc(100vw-2rem),37.64rem)] max-w-[calc(100vw-2rem)] select-none pointer-events-none sm:-mt-5 sm:w-[41.83rem] md:-mt-6 md:w-[50.19rem] lg:-mt-6 lg:w-[58.56rem] min-[1920px]:-mt-8 min-[1920px]:w-[75.29rem] min-[2880px]:-mt-10 min-[2880px]:w-[100.38rem] min-[3840px]:-mt-12 min-[3840px]:w-[117.1rem]" draggable="false" fetchpriority="high" loading="eager"></h1>
-  <div class="w-full max-w-[max(56rem,47vw)] no-select-touch">
-  <div class="relative w-full max-w-[max(56rem,47vw)] h-[55vh] lg:h-[60vh] mx-auto no-select-touch">
-  <button type="button" id="theme" aria-label="Switch theme"><svg width="20" height="20" aria-hidden="true"><use class="sun" href="icons.svg#sun"/><use class="moon" href="icons.svg#moon"/></svg></button>
-  <div id="portrait" role="img" aria-label="Michelle 的 3D 字符人像，移动光标或按住拖动可以转头">
-      <img id="poster" src="portrait.webp" alt="通用 3D 形象" draggable="false" fetchpriority="high">
-      <canvas id="face" aria-hidden="true"></canvas>
-    </div></div></div>
-  <div id="chat" class="mt-4 w-full max-w-[max(56rem,47vw)]">
-  <div class="relative group/chat flex flex-col border-2 border-[var(--panel-border)] bg-[var(--panel)] p-4 dot-grid-bg "><section id="thread" hidden>
-        <div class="chat-tools"><small id="mode">预写对话</small>
-          <button id="reset" type="button" aria-label="清空本次对话">Reset</button>
-          <button id="expand" type="button" aria-controls="log" aria-expanded="false" aria-label="展开对话">⤢</button>
-        </div>
-        <div id="log" role="log" aria-live="polite" aria-label="聊天记录"></div>
-      </section>
-      <div id="notice" role="status" hidden></div>
-  <div id="suggestions">
-  <div class="hidden sm:block relative pt-2 pb-5 pl-0 pr-2">
-  <div class="flex items-center w-full gap-2">
-  <button type="button" id="refresh" aria-label="Refresh questions" class="group flex-shrink-0 inline-flex h-8 w-8 items-center justify-center -ml-2 pl-0 pr-1 py-1.5 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors duration-200 cursor-pointer select-none" tabindex="0"><svg width="16" height="16" aria-hidden="true"><use href="icons.svg#refresh"/></svg></button>
-  <div class="flex flex-1 flex-nowrap justify-center items-center gap-2 min-w-0">
-  <button data-question="0" type="button" class="relative min-w-0 flex-1 flex items-center px-3 py-1.5 bg-[var(--surface)] border border-[var(--panel-border)] text-[var(--muted)] text-sm font-mono rounded overflow-visible cursor-pointer select-none transition-colors duration-200 hover:bg-[var(--bubble)] hover:text-[var(--foreground)]"><span class="opacity-50 mr-1.5 flex-shrink-0">↳</span><span class="min-w-0 truncate"></span></button>
-  <button data-question="1" type="button" class="relative min-w-0 flex-1 flex items-center px-3 py-1.5 bg-[var(--surface)] border border-[var(--panel-border)] text-[var(--muted)] text-sm font-mono rounded overflow-visible cursor-pointer select-none transition-colors duration-200 hover:bg-[var(--bubble)] hover:text-[var(--foreground)]"><span class="opacity-50 mr-1.5 flex-shrink-0">↳</span><span class="min-w-0 truncate"></span></button>
-  <button data-question="2" type="button" class="relative min-w-0 flex-1 flex items-center px-3 py-1.5 bg-[var(--surface)] border border-[var(--panel-border)] text-[var(--muted)] text-sm font-mono rounded overflow-visible cursor-pointer select-none transition-colors duration-200 hover:bg-[var(--bubble)] hover:text-[var(--foreground)]"><span class="opacity-50 mr-1.5 flex-shrink-0">↳</span><span class="min-w-0 truncate"></span></button></div></div></div>
-  <div class="flex sm:hidden flex-col items-center py-3 px-0">
-  <div class="flex items-center w-full justify-center gap-0">
-  <button class="flex-shrink-0 px-1 text-[var(--muted)] font-mono text-base cursor-pointer select-none opacity-40 active:opacity-100" id="prev" aria-label="Previous question" tabindex="0">‹</button>
-  <div class="relative overflow-hidden flex-1 min-w-0 pb-1">
-  <div>
-  <button data-question="3" type="button" class="w-full min-w-0 flex items-center justify-center px-2 py-2 bg-[var(--surface)] border border-[var(--panel-border)] text-[var(--muted)] text-sm font-mono rounded cursor-pointer select-none transition-colors duration-200 active:bg-[var(--bubble)] active:text-[var(--foreground)] overflow-hidden"><span class="opacity-50 mr-1.5 flex-shrink-0">↳</span><span class="min-w-0 truncate"></span></button></div></div>
-  <button class="flex-shrink-0 px-1 text-[var(--muted)] font-mono text-base cursor-pointer select-none opacity-40 active:opacity-100" id="next" aria-label="Next question" tabindex="0">›</button></div></div></div><form id="compose" class="flex space-x-2 mt-2 items-start"><span class="text-[var(--muted)] font-mono py-1 relative -top-[1px]">⣿</span><textarea class="bg-transparent border-none outline-none text-[var(--foreground)] flex-1 placeholder-[var(--muted)] text-sm lg:text-base resize-none overflow-y-auto min-h-[1.5rem] max-h-[8rem] py-1" id="text" placeholder="Ask about Michelle" rows="1" enterkeyhint="send" maxlength="480" autocomplete="off" aria-label="Ask about Michelle"></textarea>
-  <button class="p-1 border-2 transition-colors duration-200 group self-start border-[var(--panel-border)] bg-[var(--soft)] hover:bg-[var(--bubble)]" id="send" type="submit" aria-label="Start recording">
-         <svg class="mic" width="23" height="23" aria-hidden="true"><use href="icons.svg#mic"/></svg>
-         <span aria-hidden="true" class="arrow">→</span><span aria-hidden="true" class="stop">■</span>
-      </button></form></div></div>
-  <div>
-  <div class="mt-4 flex items-center justify-center">
-  <div class="flex items-center space-x-3"><span class="text-[var(--muted)] text-sm font-medium uppercase tracking-widest">Conversation Mode</span>
-  <button class="relative inline-flex h-6 w-11 items-center border-2 transition-colors focus:outline-none border-[var(--panel-border)] bg-[var(--soft)] " id="talk" role="switch" aria-label="Conversation Mode" aria-checked="false"><span class="inline-block h-4 w-4 transform transition-transform translate-x-1 bg-[var(--foreground)]"></span></button><span id="setting" class="text-sm font-medium uppercase tracking-wider text-[var(--muted)]">OFF</span></div></div></div></div>
-</main>
-<dialog id="consent">
-  <h2>用声音聊一句？</h2>
-  <p>点开始后，浏览器会请求麦克风权限。语音可能交由浏览器厂商的在线服务转写。你可以先看文字，再决定是否发送。</p>
-  <p id="systemInput">想用 iPhone 收音，可以在 Mac 的「声音 → 输入」中选择它。</p>
-  <div id="phoneChoice" hidden>
-    <label><input id="onlyPhone" type="checkbox"> 只用 iPhone 转写</label>
-    <p>勾选后会查找连续互通麦克风。首次授权可能短暂打开默认麦克风读取设备名。找不到手机就停止。</p>
+<body>
+<header>
+ <button class="logotype" data-go="home" aria-label="Digital Minzhen"><b>MINZHEN</b><small>DIGITAL</small></button>
+ <nav>
+  <button data-go="talk" data-zh="对话">Talk</button>
+  <button data-go="archive" data-zh="档案">Archive</button>
+  <button data-go="work" data-zh="作品">Work</button>
+  <button data-go="about"><span data-zh="关于">About</span><i class="aim"></i></button>
+ </nav>
+ <button id="lang" aria-label="切换为中文"><span class="turn">↳</span><span lang="en">EN</span><i>/</i><span lang="zh">中</span></button>
+</header>
+<main id="indigo">
+<section id="meet" class="chapter" aria-label="Conversation">
+ <h2 class="pixel-name" aria-label="Digital Minzhen">
+    <svg viewBox="0 0 686 80" shape-rendering="crispEdges" aria-hidden="true"><path transform="translate(0 0)" d="M0 0H72V12H86V25H0Z M0 28H29V53H0Z M57 28H86V53H57Z M0 56H86V68H72V80H0Z"/>
+<path transform="translate(100 0)" d="M0 0H86V25H0Z M29 28H57V53H29Z M0 56H86V80H0Z"/>
+<path transform="translate(200 0)" d="M14 0H86V25H0V12H14Z M0 28H29V53H0Z M43 28H86V53H57V40H43Z M0 56H86V80H14V68H0Z"/>
+<path transform="translate(300 0)" d="M0 0H86V25H0Z M29 28H57V53H29Z M0 56H86V80H0Z"/>
+<path transform="translate(400 0)" d="M0 0H86V25H0Z M29 28H57V53H29Z M29 56H57V80H29Z"/>
+<path transform="translate(500 0)" d="M14 0H72V12H86V25H57V18H29V25H0V12H14Z M0 28H29V37H57V28H86V53H0Z M0 56H29V80H0Z M57 56H86V80H57Z"/>
+<path transform="translate(600 0)" d="M0 0H29V25H0Z M0 28H29V53H0Z M0 56H29V68H86V80H0Z"/></svg>
+    <svg viewBox="0 0 745 80" shape-rendering="crispEdges" aria-hidden="true"><path transform="translate(0 0)" d="M0 0H29V12H43V25H0Z M86 0H115V25H72V12H86Z M0 28H29V53H0Z M43 28H72V40H43Z M86 28H115V53H86Z M0 56H29V80H0Z M86 56H115V80H86Z"/>
+<path transform="translate(129 0)" d="M0 0H86V25H0Z M29 28H57V53H29Z M0 56H86V80H0Z"/>
+<path transform="translate(229 0)" d="M0 0H29V12H43V25H0Z M72 0H101V25H72Z M0 28H29V53H0Z M30 28H57V40H71V53H44V41H30Z M72 28H101V53H72Z M0 56H29V80H0Z M58 56H101V80H72V68H58Z"/>
+<path transform="translate(344 0)" d="M0 0H86V25H0Z M43 28H72V40H57V53H14V41H29V39H43Z M0 56H86V80H0Z"/>
+<path transform="translate(444 0)" d="M0 0H29V25H0Z M57 0H86V25H57Z M0 28H29V40H57V28H86V53H0Z M0 56H29V80H0Z M57 56H86V80H57Z"/>
+<path transform="translate(544 0)" d="M0 0H86V25H0Z M0 28H29V40H57V53H0Z M0 56H29V68H86V80H0Z"/>
+<path transform="translate(644 0)" d="M0 0H29V12H43V25H0Z M72 0H101V25H72Z M0 28H29V53H0Z M30 28H57V40H71V53H44V41H30Z M72 28H101V53H72Z M0 56H29V80H0Z M58 56H101V80H72V68H58Z"/></svg>
+ </h2>
+ <div class="figure-area">
+  <div id="portrait">
+   <canvas id="screen" width="1456" height="1148" aria-hidden="true"></canvas>
   </div>
-  <label class="language">这次说
-    <select id="spoken"><option value="zh-CN">普通话</option><option value="en-US">English</option></select>
-  </label>
-  <form method="dialog"><button value="no">继续打字</button><button value="yes">开始说话</button></form>
+ </div>
+ <div class="dock" id="chat">
+  <section id="thread" hidden>
+   <div class="chat-tools">
+    <span id="mode"></span>
+    <button id="reset" type="button">Reset</button>
+    <button id="expand" type="button" aria-controls="log" aria-expanded="false">⤢</button>
+   </div>
+   <div id="log" role="log" aria-live="polite" tabindex="0"></div>
+  </section>
+  <div id="notice" role="status" hidden></div>
+  <div id="suggestions">
+   <div class="choices">
+    <button id="refresh" type="button" aria-label="More questions"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" shape-rendering="crispEdges">
+  <path d="M12.5 9V3.5h-7m2-2-2 2 2 2m-4 1v6h7m-2-2 2 2-2 2"/>
+ </svg></button>
+    <button type="button" data-question="0"><span class="branch" aria-hidden="true">↳</span><span class="truncate"></span></button>
+    <button type="button" data-question="1"><span class="branch" aria-hidden="true">↳</span><span class="truncate"></span></button>
+    <button type="button" data-question="2"><span class="branch" aria-hidden="true">↳</span><span class="truncate"></span></button>
+   </div>
+   <div class="carousel">
+    <button id="prev" type="button" aria-label="Previous question">‹</button>
+    <button type="button" data-question="3"><span class="branch" aria-hidden="true">↳</span><span class="truncate"></span></button>
+    <button id="next" type="button" aria-label="Next question">›</button>
+   </div>
+  </div>
+  <form id="compose" autocomplete="off">
+   <button id="sound" type="button" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 9V13M7 6V16M11 3V19M15 7V15M19 9V13"/><path class="slash" d="M2 2L20 20"/></svg></button>
+   <textarea id="text" rows="1" enterkeyhint="send" placeholder="Ask about Minzhen" aria-label="Ask about Minzhen"></textarea>
+   <button id="play" type="button" disabled></button>
+   <button id="send" type="submit"><svg width="25" height="25" aria-hidden="true" viewBox="0 0 23 23" fill="none" stroke="currentColor" shape-rendering="crispEdges">
+  <path d="M9.5 4.5h5v9h-5zM9.5 6.5h5m-5 2h5m-5 2h5m-7-1v5h2v1h5v-1h2v-5m-5 6v3m-3 0h6"/>
+ </svg><span class="submit" aria-hidden="true">→</span><span class="stop" aria-hidden="true">■</span></button>
+  </form>
+ </div>
+ <button id="talk" aria-checked="false" hidden></button>
+</section>
+<section id="statement" class="chapter">
+ <div class="flag" data-zh="关于我">About me</div>
+ <h2><span data-zh="我喜欢做">I make</span> <canvas data-object="knot"></canvas> <span data-zh="小东西，">things,</span><br><span data-zh="举起相机">take</span> <canvas data-object="camera"></canvas> <span data-zh="拍照，">pictures,</span><br><span data-zh="也喜欢留下">and keep the</span> <canvas data-object="film"></canvas> <span data-zh="花絮。">outtakes.</span></h2>
+</section>
+<section id="archive" class="chapter">
+ <div class="archive-label">
+  <div class="flag" data-zh="两个片段">Two fragments</div>
+  <h2 data-zh="个人档案">Personal Archive</h2>
+ </div>
+ <div id="deck"></div>
+</section>
+<section id="work" class="chapter">
+ <div class="intro">
+  <div class="flag" data-zh="作品集">Portfolio</div>
+  <h2><span data-zh="项目">Selected</span><br><span data-zh="选集">Work</span></h2>
+  <p data-zh="一张脸，一支麦克风，十六个问题。">A face, a microphone and sixteen questions.</p>
+ </div>
+ <div id="works"></div>
+</section>
+<section id="about" class="chapter">
+ <div class="last-word">
+  <div class="flag" data-zh="数字分身">Digital Minzhen</div>
+  <h2 data-zh="现在，轮到你了。">Now, over to you.</h2>
+  <div class="controls">
+   <button class="positive" data-go="talk"><i class="aim"></i><span data-zh="聊一聊">Start a chat</span></button>
+   <button data-go="home"><span class="turn">↳</span><span data-zh="回到开头">Back to top</span></button>
+  </div>
+ </div>
+ <canvas width="1560" height="492" aria-hidden="true" id="frieze"></canvas>
+</section>
+<canvas id="waves" aria-hidden="true"></canvas>
+<section id="home" class="chapter">
+ <div class="illustration">
+   <img src="lily.webp" fetchpriority="high" alt="" draggable="false">
+   <div class="reflection"></div>
+ </div>
+ <button class="lens" data-go="talk" aria-label="Talk to Minzhen" tabindex="-1"></button>
+ <div class="heading">
+  <div class="flag" data-zh="数字自画像">A digital self-portrait</div>
+  <h1><span data-zh="和数字分身">Talk to</span><br><span data-zh="Minzhen">Digital</span><br><span data-zh="聊聊">Minzhen</span></h1>
+ </div>
+ <div class="welcome">
+  <p data-zh="我们俩，一个出门拍照了，一个留在这里，陪你聊聊天。">One of us is out taking pictures.<br>The other is here with you.</p>
+  <div class="controls">
+   <button class="positive" data-go="talk"><i class="aim"></i><span data-zh="聊一聊">Start a chat</span></button>
+   <button data-go="archive"><span class="turn">↳</span><span data-zh="看档案">Explore</span></button>
+  </div>
+ </div>
+</section>
+<canvas class="glare" aria-hidden="true"></canvas>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <button id="close" aria-label="Close">×</button>
+ <div id="inner"></div>
 </dialog>
+<dialog id="consent"></dialog>
 </body></html>
