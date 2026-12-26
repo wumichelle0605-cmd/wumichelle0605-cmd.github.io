@@ -1,6 +1,6 @@
-import {setupChat} from './chat.js';
+import {setupChat} from './chat.js?v=digital2';
 import {drawObject} from './objects.js';
-import {startPrint} from './print.js';
+import {startPrint} from './print.js?v=digital2';
 import {createScene} from './scene.js';
 const $=id=>document.getElementById(id);
 const state={listening:false,smileUntil:0},chat=setupChat(state);
@@ -50,6 +50,7 @@ function localize(){
  $('lang').setAttribute('aria-label',text('切换为中文','Switch to English'));
  $('close').setAttribute('aria-label',text('Close','关闭'));
  $('meet').setAttribute('aria-label',text('Conversation','对话'));
+ document.querySelector('.lens').setAttribute('aria-label',text('Talk to Minzhen','和 Minzhen 聊聊'));
  avatar.setAttribute('aria-label',text('Say hello to Minzhen','和 Minzhen 打招呼'));
  chat.language(zh);
 }

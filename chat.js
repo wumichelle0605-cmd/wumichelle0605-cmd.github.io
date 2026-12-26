@@ -12,7 +12,7 @@ const prompts = [
   [['Can we sit quietly?', '能陪我坐一会儿吗？'], quiet],
   [['What are you making?', '最近在做什么？'], ['I’m working on this face. A tiny turn of the head can make someone feel heard.', '最近在做这张脸。听人说话时，头往旁边轻轻一偏，感觉就不一样了。']],
   [['How does your face move?', '分身怎么动起来的？'], ['Each pose is a grid of characters. Try dragging across my face.', '每个表情都是用字符拼成的。试试在我脸上轻轻拖一下。']],
-  [['Why a digital double?', '为什么有两个你？'], ['One Minzhen can go out with her camera while the other stays here. What should I ask her to bring back?', '一个 Minzhen 可以带着相机出门，另一个留在这里。你想让她带什么回来？']]
+  [['Why a digital double?', '为什么做个分身？'], ['Minzhen can take her camera out while I stay here. What should I ask her to bring back?', 'Minzhen 可以带着相机出门，我就留在这里。你想让她带什么回来？']]
 ];
 const replies = [
   [/百合|花|lil(?:y|ies)|flower/i, ...prompts[0][1]],
